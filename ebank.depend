@@ -13,3 +13,19 @@
 
 1771002280 c:\users\lenovo yoga\desktop\cours\langage c\projets\ebank\ebank.h
 
+1772228563 source:c:\users\bamba\documents\mini_projet\ebank\main.c
+	"headers.h"
+
+1772179651 c:\users\bamba\documents\mini_projet\ebank\headers.h
+	"ebank.h"
+	<time.h>
+	<stdio.h>
+	<string.h>
+	<stdlib.h>
+
+1772228273 c:\users\bamba\documents\mini_projet\ebank\ebank.h
+
+1772229542 source:c:\users\bamba\documents\mini_projet\ebank\ebank.c
+	"headers.h"
+	<stdarg.h>
+
