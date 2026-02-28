@@ -23,7 +23,7 @@ typedef struct
 typedef struct
 {
     char numero[45];
-    CUSTOMER owner;//nlever et mettre client owner[50]
+    CUSTOMER owner;
     float balance;
     char status[10];
     DATETIME createdAt;
@@ -39,7 +39,7 @@ typedef struct
     DATETIME operationDate;
 } OPERATION;
 
-DATETIME getCurrentDateTime();//date et heure du system
+DATETIME getCurrentDateTime();
 void afficherDateTime(DATETIME dt);
 char *generateNumeroCompte();
 char *generateNumeroCLIENT();

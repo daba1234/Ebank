@@ -1,173 +1,195 @@
-#include"headers.h"
+#include "headers.h"
+
+static void stripNL(char *s)
+{
+    size_t len = strlen(s);
+    if (len > 0 && s[len-1] == '\n') s[len-1] = '\0';
+}
 
 main()
 {
     int choice, nb;
-    char numero[20],type[20];
+    char numero[45], type[20];
     float montant;
+
     do
     {
-        puts("MENU");
-        puts("1. Creation compte");
-        puts("2. Liste de tous les comptes");
-        puts("3. Rechercher un compte");
-        puts("4. Depot");
-        puts("5. Retrait");
-        puts("6. Liste operations");
-        puts("7. Nombre de comptes");
-        puts("8. liste Comptes d'un client");
-        puts("9. liste Operations d'un compte");
-        puts("10. liste Operations d'un compte par type (depot/retrait)");
-        puts("11. Nombre d'operation par compte");
-        puts("12. Nombre d'operation d'un compte par type");
+        puts("\n========== MENU ==========");
+        puts("1.  Creation compte");
+        puts("2.  Liste de tous les comptes");
+        puts("3.  Rechercher un compte");
+        puts("4.  Depot");
+        puts("5.  Retrait");
+        puts("6.  Liste operations");
+        puts("7.  Nombre de comptes");
+        puts("8.  Liste Comptes d'un client");
+        puts("9.  Liste Operations d'un compte");
+        puts("10. Liste Operations d'un compte par type");
+        puts("11. Nombre d'operations par compte");
+        puts("12. Nombre d'operations d'un compte par type");
         puts("13. Bloquer un compte");
         puts("14. Quitter");
+        puts("==========================");
+
         do
         {
             puts("Faites un choix !");
-            scanf("%d",&choice);
+            scanf("%d", &choice);
         }
-        while(choice<1 || choice>14);
-        switch(choice)
+        while (choice < 1 || choice > 14);
+
+        switch (choice)
         {
         case 1:
-
             creerCompte();
-            PAUSE
-            CLEAR
+            PAUSE CLEAR
             break;
+
         case 2:
             puts("Liste des comptes");
             listerComptes();
-            PAUSE
-            CLEAR
+            PAUSE CLEAR
             break;
+
         case 3:
             fflush(stdin);
-            puts("Donner le numero de compte a rechercher");
-            gets(numero);
-            ACCOUNT *account = rechercherCompteParNumero(numero);
-            if(account != NULL)
+            puts("Numero de compte a rechercher :");
+            fgets(numero, 45, stdin);
+            stripNL(numero);
             {
-                puts("Compte Trouver");
-                afficherCompte(*account);
+                ACCOUNT *account = rechercherCompteParNumero(numero);
+                if (account != NULL)
+                {
+                    puts("Compte trouve :");
+                    afficherCompte(*account);
+                }
+                else
+                    puts("Compte introuvable.");
             }
-            else
-            {
-                puts("Compte introuvable");
-            }
-            PAUSE
-            CLEAR
+            PAUSE CLEAR
             break;
+
         case 4:
             fflush(stdin);
-            puts("Donner le numero de compte a deposer");
-            gets(numero);
+            puts("Numero de compte pour le depot :");
+            fgets(numero, 45, stdin);
+            stripNL(numero);
+            montant = 0;
             do
             {
-                puts("Donner le montant a deposer");
-                scanf("%f",&montant);
+                puts("Montant a deposer :");
+                scanf("%f", &montant);
             }
-            while(montant<=0);
+            while (montant <= 0);
             depot(numero, montant);
-            PAUSE
-            CLEAR
+            PAUSE CLEAR
             break;
+
         case 5:
             fflush(stdin);
-            puts("Donner le numero de compte a retirer");
-            gets(numero);
+            puts("Numero de compte pour le retrait :");
+            fgets(numero, 45, stdin);
+            stripNL(numero);
+            montant = 0;
             do
             {
-                puts("Donner le montant a retirer");
-                scanf("%f",&montant);
+                puts("Montant a retirer :");
+                scanf("%f", &montant);
             }
-            while(montant<=0);
+            while (montant <= 0);
             retrait(numero, montant);
-            PAUSE
-            CLEAR
+            PAUSE CLEAR
             break;
+
         case 6:
             puts("Liste des operations");
             listerOperations();
-            PAUSE
-            CLEAR
+            PAUSE CLEAR
             break;
+
         case 7:
             nb = nombreComptes();
-            if(nb != 0)
+            if (nb != 0)
                 printf("Nombre de comptes : %d\n", nb);
             else
-                puts("Aucun compte");
-            PAUSE
-            CLEAR
+                puts("Aucun compte.");
+            PAUSE CLEAR
             break;
+
         case 8:
-            printf("Entrer le numero telephone du client: ");
+            printf("Telephone du client : ");
             fflush(stdin);
-            fgets(numero,20,stdin);
+            fgets(numero, 20, stdin);
+            stripNL(numero);
             listerComptesDuClient(numero);
-            PAUSE
-            CLEAR
+            PAUSE CLEAR
             break;
+
         case 9:
             printf("Numero de compte : ");
             fflush(stdin);
-            fgets(numero,20,stdin);
+            fgets(numero, 45, stdin);
+            stripNL(numero);
             listerOperationsParCompte(numero);
-            PAUSE
-            CLEAR
+            PAUSE CLEAR
             break;
+
         case 10:
             printf("Numero de compte : ");
             fflush(stdin);
-            fgets(numero,20,stdin);
-            printf("Type (depot / retrait) : ");
+            fgets(numero, 45, stdin);
+            stripNL(numero);
+            printf("Type (DEPOT / RETRAIT) : ");
             fflush(stdin);
-            fgets(type,20,stdin);
+            fgets(type, 20, stdin);
+            stripNL(type);
             listerOperationsParType(numero, type);
-            PAUSE
-            CLEAR
+            PAUSE CLEAR
             break;
+
         case 11:
-            printf("Numero de compte  : ");
+            printf("Numero de compte : ");
             fflush(stdin);
-            fgets(numero,20,stdin);
+            fgets(numero, 45, stdin);
+            stripNL(numero);
             nb = nombreOperationsParCompte(numero);
-            if(nb != 0)
-                printf("Nombre d'operation par compte : %d\n", nb);
+            if (nb != 0)
+                printf("Nombre d'operations : %d\n", nb);
             else
-                puts("Aucun compte");
-            PAUSE
-            CLEAR
+                puts("Aucune operation pour ce compte.");
+            PAUSE CLEAR
             break;
+
         case 12:
-            printf("Numero de compte  : ");
+            printf("Numero de compte : ");
             fflush(stdin);
-            fgets(numero,20,stdin);
-            printf("Type  : ");
+            fgets(numero, 45, stdin);
+            stripNL(numero);
+            printf("Type (DEPOT / RETRAIT) : ");
             fflush(stdin);
-            fgets(type,20,stdin);
-            nb=nombreOperationsParCompteEtType(numero,type);
-                        if(nb != 0)
-                printf("Nombre d'operation d'un compte par type : %d\n", nb);
+            fgets(type, 20, stdin);
+            stripNL(type);
+            nb = nombreOperationsParCompteEtType(numero, type);
+            if (nb != 0)
+                printf("Nombre d'operations de type '%s' : %d\n", type, nb);
             else
-                puts("Aucun compte");
-            PAUSE
-            CLEAR
+                printf("Aucune operation de type '%s' pour ce compte.\n", type);
+            PAUSE CLEAR
             break;
+
         case 13:
-            puts("Donner le numero de compte a bloque");
+            puts("Numero de compte a bloquer :");
             fflush(stdin);
-            fgets(numero,20,stdin);
+            fgets(numero, 45, stdin);
+            stripNL(numero);
             desactiverCompte(numero);
-            PAUSE
-            CLEAR
+            PAUSE CLEAR
             break;
 
         case 14:
             quitterApplication();
+            break;
         }
     }
-    while(!(choice==14));
+    while (choice != 14);
 }
